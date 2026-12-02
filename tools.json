@@ -368,7 +368,7 @@
     {
       "id": "windrose",
       "name": "Windrose",
-      "sentence": "A map of one world, Moppetopia, in the browser: pan and zoom the map, open the Index and any element's card and follow its links, take the guided tour; it only reads.",
+      "sentence": "A map in the browser of two worlds it carries, Sikelia and Moppetopia (at ?world=moppetopia): pan and zoom the map, open the Index and any element's card and follow its links; it only reads.",
       "url": "https://windrose.onlyworlds.com",
       "source": null,
       "source_note": "A map tool in active development: the desktop app this browser view is cut from is still changing, so the code stays private for now. The OnlyWorlds maintainers read it for this listing.",
@@ -379,7 +379,7 @@
       "open": null,
       "client": null,
       "prefix": null,
-      "free_core": "Explore Moppetopia on its map, with its Index and every element's card, with no account and no key; the page opens that one world only.",
+      "free_core": "Explore Sikelia or Moppetopia on its map, with its Index and every element's card, with no account and no key; the page opens only the worlds it carries.",
       "paid": null,
       "rung": "listed",
       "listed_on": "2026-11-13",
@@ -415,7 +415,7 @@
           "result": "pass",
           "how": "read in private source",
           "on": "2026-11-13",
-          "note": "Nothing of the page's leaves the browser: it loads its own copy of Moppetopia from its own host and its code from static.onlyworlds.com, and sends no world data anywhere; the host's network error logging may report a request that failed to its provider, never one that succeeded."
+          "note": "Nothing of the page's leaves the browser: it loads its own copies of the worlds it carries from its own host and its code from static.onlyworlds.com, and sends no world data anywhere; the host's network error logging may report a request that failed to its provider, never one that succeeded."
         },
         "host": {
           "result": "pass",
