@@ -368,7 +368,7 @@
     {
       "id": "windrose",
       "name": "Windrose",
-      "sentence": "A map in the browser of two worlds it carries, Sikelia and Moppetopia (at ?world=moppetopia): pan and zoom the map, open the Index and any element's card and follow its links; it only reads.",
+      "sentence": "A world browser for two worlds it carries, Sikelia (the default) and Moppetopia (at ?world=moppetopia): each map with its pins, zones, lenses and labels, a card for every element with its fields, and an Index that searches them all, on a desktop or a phone; it only reads.",
       "url": "https://windrose.onlyworlds.com",
       "source": null,
       "source_note": "A map tool in active development: the desktop app this browser view is cut from is still changing, so the code stays private for now. The OnlyWorlds maintainers read it for this listing.",
