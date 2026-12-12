@@ -54,7 +54,9 @@ function kind(where, key, v, spec) {
 
 // README § Open with. A template is filled with sample ids and must still be an https URL.
 const NEEDS = ['account', 'device'];
-const OPEN_KEYS = ['world', 'element', 'needs', 'element_skips', 'element_types', 'opens_public'];
+const OPEN_KEYS = ['world', 'element', 'needs', 'element_skips', 'element_types', 'opens_public', 'worlds'];
+// A world's id as keel serves it: a UUID in lower case.
+const WORLD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 // The standard's 22 element types, as type words (the `{type}` an address carries); the SDK's ELEMENT_TYPES is the same list.
 const TYPES = ['ability', 'character', 'collective', 'construct', 'creature', 'event', 'family', 'institution', 'language', 'law',
   'location', 'map', 'marker', 'narrative', 'object', 'phenomenon', 'pin', 'relation', 'species', 'title', 'trait', 'zone'];
@@ -86,6 +88,13 @@ function open(where, v) {
     if (!Array.isArray(types) || types.length === 0 || types.some((t) => !TYPES.includes(t)) || new Set(types).size !== types.length) {
       say(where, `open: \`element_types\` must be null or a non-empty list of distinct type words (${TYPES.join(', ')}), got ${JSON.stringify(types)}`);
     } else if (v.element == null) say(where, 'open: `element_types` names what an element door opens, and there is no element door: null');
+  }
+  // Optional: absent or null reads as any world. A list names the only worlds a menu offers the row on.
+  const worlds = v.worlds;
+  if (worlds !== undefined && worlds !== null) {
+    if (!Array.isArray(worlds) || worlds.length === 0 || worlds.some((w) => typeof w !== 'string' || !WORLD_ID.test(w)) || new Set(worlds).size !== worlds.length) {
+      say(where, `open: \`worlds\` must be null or a non-empty list of distinct world ids (a UUID in lower case), got ${JSON.stringify(worlds)}`);
+    }
   }
   template(where, 'world', v.world, ['world'], ['world']);
   template(where, 'element', v.element, ['id'], ['world', 'type', 'id']);

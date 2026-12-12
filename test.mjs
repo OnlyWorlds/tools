@@ -81,6 +81,11 @@ const MUTANTS = [
   ['open: opens_public null', (() => { const r = row(); r.open.opens_public = null; return doc(r); })(), '`opens_public` must be true or false'],
   ['open: opens_public beside needs null', (() => { const r = row(); r.open.needs = null; r.open.opens_public = true; return doc(r); })(), '`opens_public` is true only beside'],
   ['open: opens_public beside needs device', (() => { const r = row(); r.open.needs = 'device'; r.open.opens_public = true; return doc(r); })(), '`opens_public` is true only beside'],
+  ['open: worlds empty', (() => { const r = row(); r.open.worlds = []; return doc(r); })(), '`worlds` must be null or a non-empty list'],
+  ['open: worlds a string', (() => { const r = row(); r.open.worlds = '49501a68-179b-4a3c-8eaf-7f46f73d5fd2'; return doc(r); })(), '`worlds` must be null or a non-empty list'],
+  ['open: worlds a slug', (() => { const r = row(); r.open.worlds = ['sikelia']; return doc(r); })(), '`worlds` must be null or a non-empty list'],
+  ['open: worlds in upper case', (() => { const r = row(); r.open.worlds = ['49501A68-179B-4A3C-8EAF-7F46F73D5FD2']; return doc(r); })(), '`worlds` must be null or a non-empty list'],
+  ['open: worlds twice', (() => { const r = row(); r.open.worlds = ['49501a68-179b-4a3c-8eaf-7f46f73d5fd2', '49501a68-179b-4a3c-8eaf-7f46f73d5fd2']; return doc(r); })(), '`worlds` must be null or a non-empty list'],
   ['open: types with no element door', (() => { const r = row(); r.open.element = null; r.open.element_types = ['character']; return doc(r); })(), 'names what an element door opens, and there is no element door'],
   ['open: skips with no element door', (() => { const r = row(); r.open.element = null; r.open.element_skips = ['room']; return doc(r); })(), 'there is no element door'],
   ['open: two app schemes', (() => { const r = row(); r.open = { world: 'mytool://open/{world}', element: 'other://open/{world}/{id}', needs: 'device' }; return doc(r); })(), 'the one app scheme'],
@@ -106,6 +111,10 @@ const opensPublic = run(doc(Object.assign(row(), { open: { ...row().open, opens_
 if (opensPublic.code !== 0) problems.push(`an account row that opens a public world fails:\n${opensPublic.out}`);
 const noOpensPublic = run(doc((() => { const r = row(); delete r.open.opens_public; return r; })()));
 if (noOpensPublic.code !== 0) problems.push(`a row without opens_public fails:\n${noOpensPublic.out}`);
+const twoWorlds = run(doc(Object.assign(row(), { open: { ...row().open, worlds: ['49501a68-179b-4a3c-8eaf-7f46f73d5fd2', '0695db52-5433-7332-8000-db7fe10da375'] } })));
+if (twoWorlds.code !== 0) problems.push(`a row that opens two named worlds fails:\n${twoWorlds.out}`);
+const noWorlds = run(doc((() => { const r = row(); delete r.open.worlds; return r; })()));
+if (noWorlds.code !== 0) problems.push(`a row without worlds fails:\n${noWorlds.out}`);
 if (app.code !== 0) problems.push(`an app's own scheme with needs: device fails:\n${app.out}`);
 for (const [name, d, word] of MUTANTS) {
   const got = run(d);

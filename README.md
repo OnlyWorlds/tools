@@ -51,7 +51,8 @@ Lines 2 and 5 cannot be seen from outside, so we read them in the code: a row ma
         "needs": "account",                 // what the person needs first: account | device | null
         "element_skips": ["map_space"],     // what the element door does not open; [] for none
         "element_types": null,              // the types the element door opens; null for every type
-        "opens_public": false               // true if its links open a public world with no account; may be left out
+        "opens_public": false,              // true if its links open a public world with no account; may be left out
+        "worlds": null                      // the world ids its links open; null for any world; may be left out
       },
       "client": "mytool",                   // its X-OW-Client name, or null; unique
       "prefix": "x_mytool_",                // its own fields' prefix (x_<tool>_; atlas_ for Atlas), or null
@@ -91,6 +92,7 @@ Every key is present (null when it does not apply); a key the check does not kno
 - `element_types` is the element types the element door opens, as type words in lower case (`character`), so a tool that opens one kind of element is offered only on that kind: a non-empty list of distinct words from the 22, or `null` when it opens every type, and when there is no element door. A menu reads the type from the element's address, so it needs no element body for it, and leaves the row out on an element of another type; a world's menu is unchanged.
 - `needs` is what the person must have before the link works, so a menu can say so instead of failing: `account` (signed in to the tool with an OnlyWorlds account that holds the world), `device` (the world already in the tool on this device), or `null` (nothing). A row with `null` opens a public world for someone who is not signed in, so it is offered on a world's public page too; a row that needs anything is offered to members only.
 - `opens_public` is `true` when the tool's links open a public world for someone who is not signed in although `needs` is `account` for a private one, so a world's public page offers the row as one that opens, not as "Needs an account"; anywhere else the row reads as `needs` says, since only the public page knows the world is public. Only beside `needs: "account"` (a row with `null` already opens a public world, and a `device` row never reaches a public page). It may be left out, which reads as `false`, and an older reader that does not know the key keeps saying "Needs an account".
+- `worlds` is the worlds the tool's links open, as a non-empty list of distinct world ids, for a tool that carries a few worlds of its own rather than opening any: a menu offers the row only on a world the list names, and on an element of one. `null`, or left out, when the links open any world. A menu never sends a person from another world to the tool, so a tool listing its worlds can still answer a stray id on its own screen, but it is never offered for one. An older reader that does not know the key offers the row everywhere `needs` allows, so a tool that lists its worlds checks that the readers it relies on know it.
 
 ## Licence and contributions
 
