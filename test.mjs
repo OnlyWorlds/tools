@@ -89,6 +89,32 @@ const MUTANTS = [
   ['open: types with no element door', (() => { const r = row(); r.open.element = null; r.open.element_types = ['character']; return doc(r); })(), 'names what an element door opens, and there is no element door'],
   ['open: skips with no element door', (() => { const r = row(); r.open.element = null; r.open.element_skips = ['room']; return doc(r); })(), 'there is no element door'],
   ['open: two app schemes', (() => { const r = row(); r.open = { world: 'mytool://open/{world}', element: 'other://open/{world}/{id}', needs: 'device' }; return doc(r); })(), 'the one app scheme'],
+  // {from}: every form but the one (README § Open with) fails, naming the one form.
+  ...[
+    ['in the path', 'https://mytool.example/w/{world}/{from}', null],
+    ['twice', 'https://mytool.example/w/{world}?from={from}&again={from}', null],
+    ['part of a value', 'https://mytool.example/w/{world}?from=x{from}', null],
+    ['a value with more after it', 'https://mytool.example/w/{world}?from={from}x', null],
+    ['followed by a slash', 'https://mytool.example/w/{world}?from={from}/next', null],
+    ['with no name', 'https://mytool.example/w/{world}?={from}', null],
+    ['a name with a character outside the form', 'https://mytool.example/w/{world}?fr%om={from}', null],
+    ['after a path separator', 'https://mytool.example/w/{world}/from={from}', null],
+    ['as a parameter name', 'https://mytool.example/w/{world}?{from}=1', null],
+    ['in the element template', null, 'https://mytool.example/#/w/{world}/e/{id}/{from}'],
+  ].map(([name, world, element]) => [`open: {from} ${name}`, (() => { const r = row(); if (world) r.open.world = world; if (element) r.open.element = element; return doc(r); })(), "{from} stands only as a query parameter's whole value"]),
+];
+
+// {from} in the one form: each passes, in either template, never required.
+const FROM_FORMS = [
+  ['?from={from} at the end', 'https://mytool.example/w/{world}?from={from}', null],
+  ['?from={from} then &', 'https://mytool.example/w/{world}?from={from}&a=1', null],
+  ['&from={from} at the end', 'https://mytool.example/w/{world}?a=1&from={from}', null],
+  ['&from={from} then &', 'https://mytool.example/w/{world}?a=1&from={from}&b=2', null],
+  ['?from={from} then #', 'https://mytool.example/w/{world}?from={from}#top', null],
+  ["in a fragment's own query", 'https://mytool.example/#/w/{world}?from={from}', null],
+  ['a name of every kind of character the form takes', 'https://mytool.example/w/{world}?Ow.from_by-2={from}', null],
+  ['in the element template', null, 'https://mytool.example/#/w/{world}/e/{id}?from={from}'],
+  ['in both templates', 'https://mytool.example/#/w/{world}?from={from}', 'https://mytool.example/#/w/{world}/e/{id}?from={from}'],
 ];
 
 const problems = [];
@@ -116,11 +142,18 @@ if (twoWorlds.code !== 0) problems.push(`a row that opens two named worlds fails
 const noWorlds = run(doc((() => { const r = row(); delete r.open.worlds; return r; })()));
 if (noWorlds.code !== 0) problems.push(`a row without worlds fails:\n${noWorlds.out}`);
 if (app.code !== 0) problems.push(`an app's own scheme with needs: device fails:\n${app.out}`);
+for (const [name, world, element] of FROM_FORMS) {
+  const r = row();
+  if (world) r.open.world = world;
+  if (element) r.open.element = element;
+  const got = run(doc(r));
+  if (got.code !== 0) problems.push(`{from} ${name} fails:\n${got.out}`);
+}
 for (const [name, d, word] of MUTANTS) {
   const got = run(d);
   if (got.code !== 1) problems.push(`${name}: exit ${got.code}, expected 1`);
   else if (!got.out.includes(word)) problems.push(`${name}: failed, but did not say "${word}":\n${got.out}`);
 }
 rmSync(dir, { recursive: true, force: true });
-if (problems.length) { for (const p of problems) console.log(`  ${p}`); console.log(`FAIL: ${problems.length} of ${MUTANTS.length + 10}`); process.exit(1); }
-console.log(`PASS: the README example passes, an empty list passes as empty, an app's own scheme passes, a door that skips every kind passes, and ${MUTANTS.length} mutants each fail naming their cause.`);
+if (problems.length) { for (const p of problems) console.log(`  ${p}`); console.log(`FAIL: ${problems.length} of ${MUTANTS.length + FROM_FORMS.length + 12}`); process.exit(1); }
+console.log(`PASS: the README example passes, an empty list passes as empty, an app's own scheme passes, a door that skips every kind passes, ${FROM_FORMS.length} forms of {from} pass, and ${MUTANTS.length} mutants each fail naming their cause.`);

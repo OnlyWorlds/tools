@@ -62,7 +62,10 @@ const TYPES = ['ability', 'character', 'collective', 'construct', 'creature', 'e
   'location', 'map', 'marker', 'narrative', 'object', 'phenomenon', 'pin', 'relation', 'species', 'title', 'trait', 'zone'];
 // What an element door may leave out, in the graph reader's own words (the lens profile's graph section).
 const SKIPS = ['room', 'hidden', 'proposed', 'map_space', 'reading_aid'];
-const SAMPLE = { world: '01a0e97d-0000-7000-8000-000000000000', type: 'character', id: '01a0e97d-0000-7000-8000-000000000001' };
+const SAMPLE = { world: '01a0e97d-0000-7000-8000-000000000000', type: 'character', id: '01a0e97d-0000-7000-8000-000000000001', from: 'onlyworlds' };
+// `{from}`'s one form: a query parameter's whole value, `?NAME={from}` or `&NAME={from}`, then `&`, `#` or the end.
+const FROM_PARAM = /[?&][A-Za-z0-9_.-]+=\{from\}(?=[&#]|$)/;
+const FROM_FORM = "{from} stands only as a query parameter's whole value, once: ?NAME={from} or &NAME={from} (NAME of A-Z a-z 0-9 _ . -), then &, # or the end";
 function open(where, v) {
   if (typeof v !== 'object' || Array.isArray(v)) { say(where, '`open` must be an object or null'); return; }
   for (const k of Object.keys(v)) if (!OPEN_KEYS.includes(k)) say(where, `open: unknown key \`${k}\``);
@@ -96,8 +99,8 @@ function open(where, v) {
       say(where, `open: \`worlds\` must be null or a non-empty list of distinct world ids (a UUID in lower case), got ${JSON.stringify(worlds)}`);
     }
   }
-  template(where, 'world', v.world, ['world'], ['world']);
-  template(where, 'element', v.element, ['id'], ['world', 'type', 'id']);
+  template(where, 'world', v.world, ['world'], ['world', 'from']);
+  template(where, 'element', v.element, ['id'], ['world', 'type', 'id', 'from']);
 }
 function template(where, key, v, must, may) {
   if (v == null) return;
@@ -116,7 +119,9 @@ function template(where, key, v, must, may) {
   for (const n of names) if (!may.includes(n)) say(w, `unknown placeholder {${n}}: it may hold ${may.map(x => `{${x}}`).join(', ')}`);
   for (const n of must) if (!names.includes(n)) say(w, `must hold {${n}}`);
   if (/[{}]/.test(v.replace(/\{[^{}]*\}/g, ''))) say(w, 'a brace outside a placeholder');
-  const filled = v.replace(/\{(world|type|id)\}/g, (_, n) => SAMPLE[n]);
+  const froms = names.filter((n) => n === 'from').length;
+  if (froms > 1 || (froms === 1 && !FROM_PARAM.test(v))) say(w, FROM_FORM);
+  const filled = v.replace(/\{(world|type|id|from)\}/g, (_, n) => SAMPLE[n]);
   let u;
   try { u = new URL(filled); } catch { say(w, 'is not a URL once filled'); return; }
   if (/\s/.test(filled)) say(w, 'holds a space');
