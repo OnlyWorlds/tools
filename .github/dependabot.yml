@@ -1,0 +1,11 @@
+# Keeps the actions the check workflow uses current: one grouped pull request a week, read and merged by a maintainer.
+# Only the workflow actions: the list itself installs no packages.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
