@@ -232,6 +232,7 @@
         "world": "https://tangle.onlyworlds.com/#/open/{world}",
         "element": "https://tangle.onlyworlds.com/#/open/{world}/element/{id}",
         "needs": "account",
+        "opens_public": true,
         "element_skips": [
           "room",
           "hidden",
