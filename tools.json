@@ -98,7 +98,7 @@
       "paid": "Nothing to Lantern. If you saved your own AI key on your OnlyWorlds account, Ask and Sort use it once the day's allowance is spent, billed by its provider.",
       "rung": "listed",
       "listed_on": "2026-12-22",
-      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at lantern ce60693 (2026-12-22); first listed 2026-10-23 at 725da67",
+      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at lantern ce60693, and f49b526 for the PIN (2026-12-22); first listed 2026-10-23 at 725da67",
       "delisted_on": null,
       "delisted_why": null,
       "submission": "https://github.com/OnlyWorlds/tools/blob/master/reads/2026-12-22-lantern.md",
@@ -112,7 +112,7 @@
           "result": "pass",
           "how": "read in source",
           "on": "2026-12-22",
-          "note": "The world key and account token in IndexedDB, the PIN in localStorage and, while a world is being put online, in IndexedDB with that request; all on the phone."
+          "note": "The world key and account token in IndexedDB, the PIN in localStorage only, on the phone; Sign out clears the account's PIN."
         },
         "names_itself": {
           "result": "pass",
