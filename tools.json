@@ -307,6 +307,7 @@
         "world": null,
         "element": "https://subs.onlyworlds.com/#/open/{world}/element/{id}",
         "needs": "account",
+        "opens_public": true,
         "element_skips": [
           "room",
           "hidden",
@@ -318,7 +319,7 @@
       },
       "client": "subs",
       "prefix": "x_subs_",
-      "free_core": "Sail the convoy with no account; seating a world's Character as captain and writing the crossing back needs a free onlyworlds.com account that owns the world, or a write key for it.",
+      "free_core": "Sail the convoy with no account, with a Character of any public world as captain if you like; seating one from a world of your own and writing the crossing back needs a free onlyworlds.com account that owns the world, or a write key for it.",
       "paid": null,
       "rung": "listed",
       "listed_on": "2026-11-12",
