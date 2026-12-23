@@ -449,7 +449,7 @@
     {
       "id": "mapper",
       "name": "OnlyWorlds mapper",
-      "sentence": "See a world's maps in the browser: its pictured maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, place Pins on it and add elements.",
+      "sentence": "See a world's maps in the browser: its pictured maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, and place Pins and add elements on a plan or a pictured map. A place with a map of its own opens on a double press.",
       "url": "https://maps.onlyworlds.com",
       "source": "https://github.com/OnlyWorlds/mapper",
       "source_note": null,
