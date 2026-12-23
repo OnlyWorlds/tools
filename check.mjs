@@ -28,7 +28,7 @@ const INSIDE = ['keys_stay', 'what_leaves'];
 const ROW = {
   id: 'id', name: 'text', sentence: 'text', url: 'https', source: 'https|null', source_note: 'text|null',
   maker: 'text', doors: 'doors', open: 'open|null', client: 'id|null', prefix: 'prefix|null', free_core: 'text', paid: 'text|null',
-  rung: 'rung', listed_on: 'date|null', listed_by: 'text|null', delisted_on: 'date|null', delisted_why: 'text|null',
+  rung: 'rung', listed_on: 'date|null', first_listed_on: 'date|null', listed_by: 'text|null', delisted_on: 'date|null', delisted_why: 'text|null',
   submission: 'https|null', checks: 'checks',
 };
 const today = new Date().toISOString().slice(0, 10);
@@ -185,10 +185,12 @@ rows.forEach((r, i) => {
     else seen.set(key, i);
   }
   if (r.source === null && r.source_note == null) say(where, 'no `source`: `source_note` says why (line 1)');
-  const listedFields = r.listed_on != null || r.listed_by != null;
+  const listedFields = r.listed_on != null || r.first_listed_on != null || r.listed_by != null;
   if (r.rung === 'built' && (listedFields || r.delisted_on != null || r.delisted_why != null)) say(where, 'a built row carries no listed or delisted fields');
   if (r.rung === 'listed' || r.rung === 'delisted') {
     if (r.listed_on == null || r.listed_by == null) say(where, `a ${r.rung} row says \`listed_on\` and \`listed_by\` (the maintainer's word)`);
+    if (r.first_listed_on == null) say(where, `a ${r.rung} row says \`first_listed_on\`, the day it joined the list`);
+    else if (r.listed_on && r.first_listed_on > r.listed_on) say(where, `\`first_listed_on\` ${r.first_listed_on} is after \`listed_on\` ${r.listed_on}, the newest read`);
     if (r.submission == null) say(where, `a ${r.rung} row links its \`submission\``);
   }
   if (r.rung === 'listed') {

@@ -59,7 +59,8 @@ Lines 2 and 5 cannot be seen from outside, so we read them in the code: a row ma
       "free_core": "What anyone can do for free.",
       "paid": "What costs, or null.",
       "rung": "listed",                     // built | listed | delisted
-      "listed_on": "2026-10-20",            // listed and delisted rows
+      "listed_on": "2026-10-20",            // listed and delisted rows: the day of the newest read its listing stands on
+      "first_listed_on": "2026-10-20",      // the day it joined the list; never moves
       "listed_by": "the maintainer's word, where it was given",
       "delisted_on": null,                  // delisted rows: a delisted row stays, with its date
       "delisted_why": null,
