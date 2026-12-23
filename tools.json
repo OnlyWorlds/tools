@@ -455,7 +455,7 @@
     {
       "id": "mapper",
       "name": "OnlyWorlds mapper",
-      "sentence": "See a world's maps in the browser: its pictured maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, and on a plan or a pictured map place Pins, add elements and draw regions, roads and borders. A Location with a map of its own opens on a double press.",
+      "sentence": "See a world's Maps in the browser: its pictured Maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, and on a plan or a pictured Map place Pins, add elements and draw regions, roads and borders. A Location with a Map of its own opens on a double press.",
       "url": "https://maps.onlyworlds.com",
       "source": "https://github.com/OnlyWorlds/mapper",
       "source_note": null,
@@ -475,7 +475,7 @@
       },
       "client": "mapper",
       "prefix": null,
-      "free_core": "See any public world's maps, and one element's maps by its address, with no account; a private world by signing in with a free onlyworlds.com account, or with a key made on one, held in the page only.",
+      "free_core": "See any public world's Maps, and one element's Maps by its address, with no account; a private world by signing in with a free onlyworlds.com account, or with a key made on one, held in the page only.",
       "paid": null,
       "rung": "listed",
       "listed_on": "2026-12-23",
