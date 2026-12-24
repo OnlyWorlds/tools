@@ -455,7 +455,7 @@
     {
       "id": "mapper",
       "name": "OnlyWorlds mapper",
-      "sentence": "See a world's Maps in the browser: its pictured Maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, and on a plan or a pictured Map place Pins, add elements and draw regions, roads and borders. A Location with a Map of its own opens on a double press. A picture of your own becomes a Map too: drawn on with no account, kept in the browser, and saved to a world when you say so.",
+      "sentence": "See a world's Maps in the browser: its pictured Maps with their Pins and Zones, and its layouts, where linked elements are joined by lines and a layout with a depth stands in 3D. Two public demo worlds open with no account. Signed in, or with a write key, a world's owner or co-builder can also make a plan, and on a plan or a pictured Map place Pins, add elements and draw regions, roads and borders. A Location with a Map of its own opens on a double press. A Map whose elements or regions have dates has a line of time under it: pull it, or play it, to see what was there when. A picture of your own becomes a Map too: drawn on with no account, kept in the browser, and saved to a world when you say so.",
       "url": "https://maps.onlyworlds.com",
       "source": "https://github.com/OnlyWorlds/mapper",
       "source_note": null,
@@ -480,7 +480,7 @@
       "rung": "listed",
       "listed_on": "2026-12-24",
       "first_listed_on": "2026-11-13",
-      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at mapper 295cad2 (2026-12-22), lines 1, 3 and 4 again at 16166e3 (2026-12-23), lines 1 to 5 at fc93064 (2026-12-24); first listed 2026-11-13 at 23ef7cb",
+      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at mapper 295cad2 (2026-12-22), lines 1, 3 and 4 again at 16166e3 (2026-12-23), lines 1 to 5 at fc93064 (2026-12-24), lines 1, 3 and 5 at 7917073 (2026-12-24); first listed 2026-11-13 at 23ef7cb",
       "delisted_on": null,
       "delisted_why": null,
       "submission": "https://github.com/OnlyWorlds/tools/blob/master/reads/2026-12-22-mapper.md",
