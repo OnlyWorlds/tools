@@ -299,7 +299,7 @@
     {
       "id": "subs",
       "name": "Subs",
-      "sentence": "A convoy-escort game of the Second World War, destroyers against U-boats seen from above: a world's Character can captain a ship.",
+      "sentence": "A convoy-escort game of the Second World War, destroyers against U-boats seen from above: a world's Character can captain a ship, and the voyage can be saved into a world of your own as a record.",
       "url": "https://subs.onlyworlds.com",
       "source": null,
       "source_note": "The game is private while it is being built; the OnlyWorlds maintainers read its code for this listing.",
@@ -323,12 +323,12 @@
       },
       "client": "subs",
       "prefix": "x_subs_",
-      "free_core": "Sail the convoy with no account, with a Character of any public world as captain if you like; seating one from a private world needs a free onlyworlds.com account that owns the world, or a write key for it.",
+      "free_core": "Sail the convoy with no account, with a Character of any public world as captain if you like; seating one from a private world, and saving the crossing into a world, needs a free onlyworlds.com account that owns the world, or a write key for it, and the save asks for the account's PIN.",
       "paid": null,
       "rung": "listed",
       "listed_on": "2026-12-22",
       "first_listed_on": "2026-11-12",
-      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at subs af55ede (served as build 122, 2026-12-22), lines 1, 2, 4 and 5 again at d6d12bf (2026-12-31); first listed 2026-11-12 at build 20b, on the owner's word",
+      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at subs af55ede (served as build 122, 2026-12-22), lines 1, 2, 4 and 5 again at d6d12bf, lines 2 and 5 at 058cfc5 (both 2026-12-31); first listed 2026-11-12 at build 20b, on the owner's word",
       "delisted_on": null,
       "delisted_why": null,
       "submission": "https://github.com/OnlyWorlds/tools/blob/master/reads/2026-12-22-subs.md",
@@ -342,7 +342,7 @@
           "result": "pass",
           "how": "read in private source",
           "on": "2026-12-22",
-          "note": "No key is needed to play. A world key, pasted or made by Subs through a sign-in, is kept in the browser's localStorage for that world and handed to the game in the page's memory; a sign-in's account token is held in the page's memory only and revoked once a world is picked or the page is left."
+          "note": "No key is needed to play. A world key, pasted or made by Subs through a sign-in, is kept in the browser's localStorage for that world and handed to the game in the page's memory; a sign-in's account token is held in the page's memory only and revoked once a world is picked or the page is left. The account's PIN, asked for when a crossing is saved, is held in the page's memory only and never stored."
         },
         "names_itself": {
           "result": "pass",
@@ -358,7 +358,7 @@
           "result": "pass",
           "how": "read in private source",
           "on": "2026-12-22",
-          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, a link to a world for that world and its Characters, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is sent only when a person with a connected world presses Save, and since 2026-12-31 it is known that the world refuses it, for want of the account's PIN: nothing is written until the game asks for one. With no link nothing is sent there."
+          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, a link to a world for that world and its Characters, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is written only when a person with a connected world presses Save. The page then asks for the account's PIN and sends it to www.onlyworlds.com with that save (read again 2026-12-31 at 058cfc5, the files as served). With no link nothing is sent there."
         },
         "host": {
           "result": "pass",
