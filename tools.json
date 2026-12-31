@@ -308,7 +308,7 @@
         "api"
       ],
       "open": {
-        "world": null,
+        "world": "https://subs.onlyworlds.com/#/open/{world}",
         "element": "https://subs.onlyworlds.com/#/open/{world}/element/{id}",
         "needs": "account",
         "opens_public": true,
@@ -328,7 +328,7 @@
       "rung": "listed",
       "listed_on": "2026-12-22",
       "first_listed_on": "2026-11-12",
-      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at subs af55ede (served as build 122, 2026-12-22); first listed 2026-11-12 at build 20b, on the owner's word",
+      "listed_by": "Kael, the OnlyWorlds maintainer, on a read of the seven lines at subs af55ede (served as build 122, 2026-12-22), lines 1, 2, 4 and 5 again at d6d12bf (2026-12-31); first listed 2026-11-12 at build 20b, on the owner's word",
       "delisted_on": null,
       "delisted_why": null,
       "submission": "https://github.com/OnlyWorlds/tools/blob/master/reads/2026-12-22-subs.md",
@@ -358,7 +358,7 @@
           "result": "pass",
           "how": "read in private source",
           "on": "2026-12-22",
-          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is written only when a person with a connected world presses Save. With no link nothing is sent there."
+          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, a link to a world for that world and its Characters, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is written only when a person with a connected world presses Save. With no link nothing is sent there."
         },
         "host": {
           "result": "pass",
