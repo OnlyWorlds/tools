@@ -299,7 +299,7 @@
     {
       "id": "subs",
       "name": "Subs",
-      "sentence": "A convoy-escort game of the Second World War, destroyers against U-boats seen from above: a world's Character can captain a ship, and the voyage can be saved into a world of your own as a record.",
+      "sentence": "A convoy-escort game of the Second World War, destroyers against U-boats seen from above: a world's Character can captain a ship.",
       "url": "https://subs.onlyworlds.com",
       "source": null,
       "source_note": "The game is private while it is being built; the OnlyWorlds maintainers read its code for this listing.",
@@ -323,7 +323,7 @@
       },
       "client": "subs",
       "prefix": "x_subs_",
-      "free_core": "Sail the convoy with no account, with a Character of any public world as captain if you like; seating one from a private world, and saving the crossing into a world, needs a free onlyworlds.com account that owns the world, or a write key for it.",
+      "free_core": "Sail the convoy with no account, with a Character of any public world as captain if you like; seating one from a private world needs a free onlyworlds.com account that owns the world, or a write key for it.",
       "paid": null,
       "rung": "listed",
       "listed_on": "2026-12-22",
@@ -358,7 +358,7 @@
           "result": "pass",
           "how": "read in private source",
           "on": "2026-12-22",
-          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, a link to a world for that world and its Characters, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is written only when a person with a connected world presses Save. With no link nothing is sent there."
+          "note": "World data goes to and from www.onlyworlds.com only. Opening a link to a Character asks it for that world and Character at once, a link to a world for that world and its Characters, with no key unless this browser keeps one for that world; a private world's Characters are read only once the person connects it, by key or sign-in. A crossing is sent only when a person with a connected world presses Save, and since 2026-12-31 it is known that the world refuses it, for want of the account's PIN: nothing is written until the game asks for one. With no link nothing is sent there."
         },
         "host": {
           "result": "pass",
